@@ -324,6 +324,14 @@ uvicorn app.main:app --reload      # http://localhost:8000
 pytest                              # run the test suite
 ```
 
+Dependencies are declared in `requirements.in` and locked, with hashes, in
+`requirements.txt`. To add or bump one, edit `requirements.in` and re-lock:
+
+```bash
+uv pip compile requirements.in -o requirements.txt --python-version 3.12 --generate-hashes
+# bump everything within the declared ranges: add --upgrade
+```
+
 The schema evolves through a lightweight migration in `database.py`
 (`_add_missing_columns`), which adds any missing columns on startup. There is no
 separate migration tool.
